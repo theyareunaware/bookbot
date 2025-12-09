@@ -12,3 +12,14 @@ def get_chars_dict(text):
         else:
             char_count[char] = 1
     return char_count
+
+def sort_dict(unsorted_dict):
+    char_list = []
+    for key, value in unsorted_dict.items():
+        char_dict = {"char": key, "num": value}
+        char_list.append(char_dict)
+    char_list.sort(reverse=True, key=sort_on)
+    return char_list
+
+def sort_on(items):
+    return items["num"]
